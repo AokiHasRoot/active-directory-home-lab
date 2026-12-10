@@ -31,9 +31,7 @@ A hands-on Windows Server 2022 Active Directory lab built in VirtualBox. It cove
  
 Both VMs sit on the same VirtualBox network. The client uses the domain controller as its preferred DNS server, which is what lets it find and join the domain.
  
-<!-- Add your diagram here once it is saved:
 ![Network diagram](screenshots/01-environment/network-diagram.png)
--->
  
 **DNS resolving the domain from the client**
  
