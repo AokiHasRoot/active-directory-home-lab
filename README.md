@@ -274,5 +274,4 @@ All names in this lab are fictional, and the scripts prompt for passwords instea
 ## See also
 
 - [Splunk Detection Lab: RDP Brute Force](https://github.com/AokiHasRoot/Brute-Force-Detection-Lab-Kali-Windows-10-and-Splunk): simulated an RDP brute force attack against a domain-joined Windows 10 host and detected it in Splunk using Windows Security Event IDs 4624/4625.
-- [Pi-hole DNS Filtering on Proxmox](https://github.com/AokiHasRoot/Pi-hole-DNS-Filtering-on-Proxmox): DNS filtering and network troubleshooting in a Proxmox home lab.
- 
+- [ad-jml-automation](https://github.com/AokiHasRoot/ad-jml-automation) — PowerShell automation of the Joiner/Mover/Leaver lifecycle in this domain
