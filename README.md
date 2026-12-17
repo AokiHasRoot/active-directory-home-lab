@@ -1,7 +1,9 @@
 # Active Directory Home Lab
  
 A hands-on Windows Server 2022 Active Directory lab built in VirtualBox. It covers user provisioning with PowerShell, least-privilege file shares, Group Policy, password and lockout policy, and common help desk tasks, each backed by screenshots.
- 
+
+I wanted a better understanding of Active Directory and the everyday tasks help desk technicians handle. I'd never used AD before this lab, so it was my introduction to the basics. My goal is to land a job in IT or help desk, and I didn't have experience with the tool nearly every help desk job touches, so instead of applying for jobs with no experience and wondering why I wasn't getting hired, I took it on myself to learn.
+
 | | |
 |---|---|
 | **Domain** | `Elidsi.local` |
