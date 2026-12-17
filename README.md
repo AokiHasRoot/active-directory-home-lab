@@ -17,7 +17,7 @@ A hands-on Windows Server 2022 Active Directory lab built in VirtualBox. It cove
 5. [Password and lockout policy](#5-password-and-lockout-policy)
 6. [Help desk tasks](#6-help-desk-tasks)
 7. [Problems and fixes](#problems-and-fixes)
-8. [Skills demonstrated](#skills-demonstrated)
+8. [What I learned](#what-i-learned)
 9. [Scripts](#scripts)
  
 ---
@@ -59,9 +59,9 @@ Elidsi.local
  
 ### Manual account creation
  
-Three accounts were created by hand to learn the process (one per department). Sarah Mitchell in HR is the fully documented example.
+I created three accounts by hand first, one per department, to learn the process before scripting it. Sarah Mitchell in HR is the fully documented example.
  
-These were created before the script, so they originally used a different logon format (`sarah.mitchell`, where the script uses first initial plus last name, like `pshah`). Mike Johnson (IT) and Tod Milsap (Sales) were renamed to match the script, so Sarah is the only account that differs.
+I made these before the script existed, so they originally used a different logon format (`sarah.mitchell`, where the script uses first initial plus last name, like `pshah`). I renamed Mike Johnson (IT) and Tod Milsap (Sales) to match, so Sarah is the only one that still differs.
  
 ![New user wizard](screenshots/02-users-and-groups/sarah-new-user.png)
 ![General tab](screenshots/02-users-and-groups/sarah-account-general.png)
@@ -71,7 +71,7 @@ These were created before the script, so they originally used a different logon 
  
 ### Bulk creation with PowerShell
  
-The other 22 accounts were created with [`Create-Users.ps1`](scripts/Create-Users.ps1). It creates each user in the correct OU with department and company set, forces a password change at first logon, then creates the security groups and adds each department's users. The temporary password is prompted for and never stored in the script.
+I created the other 22 accounts with [`Create-Users.ps1`](scripts/Create-Users.ps1). It creates each user in the correct OU with department and company set, forces a password change at first logon, then creates the security groups and adds each department's users. The temporary password is prompted for and never stored in the script.
  
 ![Bulk user creation output: 8 IT, 7 HR, 10 Sales](screenshots/02-users-and-groups/bulk-user-creation-output.png)
  
@@ -81,7 +81,7 @@ All 25 accounts share the same company name:
  
 ### Final directory
  
-These screenshots were taken after the help desk tasks in section 6. Lucas Bennett moved from Sales to IT (so Sales has 9 users and IT has 9), and Noah Sullivan's account in Sales is disabled.
+I took these screenshots after the help desk tasks in section 6. Lucas Bennett moved from Sales to IT (so Sales has 9 users and IT has 9), and Noah Sullivan's account in Sales is disabled.
  
 | HR (7) | IT (9) | Sales (9) |
 |---|---|---|
@@ -103,7 +103,7 @@ Each department has a share on the server. Access is controlled by NTFS permissi
  
 ### Testing as a Sales user
  
-Signed in to the client as a Sales user (`pshah`), who is a member of `GG_Sales`:
+I signed in to the client as a Sales user (`pshah`), who is a member of `GG_Sales`:
  
 ![whoami and group membership](screenshots/03-shared-folders/sales-user-groups.png)
  
@@ -156,7 +156,7 @@ The built-in Administrator account is left at the default (*Allow Administrator 
  
 ### Lockout test and unlock
  
-A Sales user was locked out by entering a wrong password repeatedly, then unlocked from Active Directory Users and Computers.
+I locked out a Sales user by entering the wrong password repeatedly, then unlocked the account from Active Directory Users and Computers.
  
 | Locked out | Unlocked by admin | Signed in again |
 |---|---|---|
@@ -166,7 +166,7 @@ A Sales user was locked out by entering a wrong password repeatedly, then unlock
  
 ## 6. Help desk tasks
  
-Each task is written like a short ticket, with proof that it worked.
+I wrote each task up like a short ticket, with proof that it worked.
  
 ### Ticket 1: Password reset
  
@@ -174,7 +174,7 @@ Each task is written like a short ticket, with proof that it worked.
 **Action:** Reset the password in Active Directory Users and Computers and required a change at next logon.
 **Result:** The user was forced to change the password at sign-in, and the domain policy rejected a non-compliant password before accepting a valid one.
  
-For this test the password policy was temporarily relaxed to 5 characters with complexity off, then restored to 12 characters with complexity on (see [Problems and fixes](#problems-and-fixes)).
+For this test I relaxed the password policy to 5 characters with complexity off, then put it back to 12 characters with complexity on (see [Problems and fixes](#problems-and-fixes)).
  
 ![Reset dialog](screenshots/06-help-desk/password-reset-dialog.png)
 ![Forced change prompt](screenshots/06-help-desk/password-change-prompt.png)
@@ -247,16 +247,15 @@ Set-ADUser lbennett -Department "Information Technology"
  
 ---
  
-## Skills demonstrated
- 
-- Active Directory administration: OUs, users, security groups
-- PowerShell automation for bulk user provisioning and share creation
-- Role-based access control and least privilege with NTFS permissions
-- Group Policy: drive mapping, desktop restrictions, password and lockout policy
-- Domain join, DNS configuration and name resolution troubleshooting
-- Help desk workflows: password reset, account unlock, department transfer and offboarding
-- Troubleshooting with `gpresult`, `Get-GPO`, `nslookup` and `Get-ADUser`
-- Technical documentation
+## What I learned
+
+Most of this lab turned out to be permissions design rather than clicking through wizards. Giving `GG_Sales` Modify on one folder and nothing on the others takes two minutes. Deciding what each group should be able to reach in the first place is the actual work.
+
+Group Policy taught me to verify instead of assume. The Control Panel block looked configured and wasn't, and the only reason I found out was `(Get-GPO -Name "Sales - Block Control Panel").User.DSVersion` coming back as `0`. Now I check that a setting actually saved before I go hunting for other reasons it isn't applying.
+
+Writing [`Create-Users.ps1`](scripts/Create-Users.ps1) is where provisioning stopped being data entry. Twenty-two accounts by hand would have taken an afternoon and I'd have mistyped an OU path somewhere along the way. That's what led into the [JML automation project](https://github.com/AokiHasRoot/ad-jml-automation).
+
+Concretely, I can now build an OU and group structure, provision users in bulk with PowerShell, apply NTFS permissions for least privilege, link GPOs and confirm they applied with `gpresult`, configure password and lockout policy, and take a help desk ticket from report through to proof.
  
 ## Scripts
  
